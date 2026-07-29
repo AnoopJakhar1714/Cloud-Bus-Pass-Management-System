@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Application Status - {{ app_name }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+
+<section class="container py-4">
+  <h4 class="mb-4"><i class="bi bi-hourglass-split"></i> Application Status</h4>
+
+  {% if applications %}
+    {% for app in applications %}
+    <div class="glass-card p-4 mb-4">
+      <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+        <h6 class="mb-0">Application ID: <span class="text-muted">{{ app.application_id }}</span></h6>
+        {% if app.status == 'approved' %}
+          <span class="badge bg-success fs-6">Approved</span>
+        {% elif app.status == 'rejected' %}
+          <span class="badge bg-danger fs-6">Rejected</span>
+        {% else %}
+          <span class="badge bg-warning text-dark fs-6">Pending Review</span>
+        {% endif %}
+      </div>
+
+      <div class="status-tracker mb-4">
+        <div class="step {{ 'active' if app.status in ['pending','approved','rejected'] else '' }}">
+          <i class="bi bi-send"></i><span>Submitted</span>
+        </div>
+        <div class="step-line {{ 'active' if app.status in ['approved','rejected'] else '' }}"></div>
+        <div class="step {{ 'active' if app.status in ['approved','rejected'] else '' }}">
+          <i class="bi bi-eye"></i><span>Under Review</span>
+        </div>
+        <div class="step-line {{ 'active' if app.status == 'approved' else '' }}"></div>
+        <div class="step {{ 'active' if app.status == 'approved' else ('rejected' if app.status == 'rejected' else '') }}">
+          <i class="bi bi-{{ 'check-circle' if app.status == 'approved' else 'x-circle' if app.status == 'rejected' else 'flag' }}"></i>
+          <span>{{ 'Approved' if app.status == 'approved' else ('Rejected' if app.status == 'rejected' else 'Decision') }}</span>
+        </div>
+      </div>
+
+      <div class="row small text-muted">
+        <div class="col-md-4"><strong>Name:</strong> {{ app.full_name }}</div>
+        <div class="col-md-4"><strong>College:</strong> {{ app.college }}</div>
+        <div class="col-md-4"><strong>Route:</strong> {{ app.route }}</div>
+        <div class="col-md-4"><strong>Applied On:</strong> {{ app.created_at[:10] if app.created_at else '' }}</div>
+        <div class="col-md-4"><strong>Type:</strong> {{ app.application_type|capitalize }}</div>
+        {% if app.remarks %}
+        <div class="col-md-4"><strong>Remarks:</strong> {{ app.remarks }}</div>
+        {% endif %}
+      </div>
+
+      {% if app.status == 'approved' %}
+      <div class="mt-3">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-gradient btn-sm"><i class="bi bi-download"></i> Go to Dashboard to Download Pass</a>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="glass-card p-5 text-center">
+      <i class="bi bi-inbox display-4 text-muted"></i>
+      <p class="text-muted mt-3 mb-0">No applications found.</p>
+      <a href="{{ url_for('apply_pass') }}" class="btn btn-gradient mt-3">Apply Now</a>
+    </div>
+  {% endif %}
+</section>
+
+{% endblock %}

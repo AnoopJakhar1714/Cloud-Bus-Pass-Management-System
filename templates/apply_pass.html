@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Apply for Bus Pass - {{ app_name }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+
+<section class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="glass-card p-4 p-md-5">
+        <h4 class="mb-1"><i class="bi bi-file-earmark-plus"></i> Apply for Bus Pass</h4>
+        <p class="text-muted small mb-4">Fill in your details accurately. Documents are stored securely on Firebase Cloud Storage.</p>
+
+        <form method="POST" action="{{ url_for('apply_pass') }}" enctype="multipart/form-data" id="applyForm">
+          <input type="hidden" name="application_type" value="new">
+
+          <h6 class="section-heading">Personal Details</h6>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control glass-input" name="full_name" value="{{ user.full_name if user else '' }}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control glass-input" name="phone" value="{{ user.phone if user else '' }}" maxlength="10" required>
+            </div>
+          </div>
+
+          <h6 class="section-heading mt-3">College &amp; Route Details</h6>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">College Name</label>
+              <input type="text" class="form-control glass-input" name="college" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Course</label>
+              <input type="text" class="form-control glass-input" name="course" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Route</label>
+              <input type="text" class="form-control glass-input" name="route" placeholder="e.g. Route 12" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Source</label>
+              <input type="text" class="form-control glass-input" name="source" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Destination</label>
+              <input type="text" class="form-control glass-input" name="destination" required>
+            </div>
+          </div>
+
+          <h6 class="section-heading mt-3">Upload Documents</h6>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Passport Photo <span class="text-muted">(jpg/png)</span></label>
+              <input type="file" class="form-control glass-input" name="photo" accept=".jpg,.jpeg,.png" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Aadhaar Card <span class="text-muted">(jpg/png/pdf)</span></label>
+              <input type="file" class="form-control glass-input" name="aadhaar" accept=".jpg,.jpeg,.png,.pdf" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">College ID <span class="text-muted">(jpg/png/pdf)</span></label>
+              <input type="file" class="form-control glass-input" name="college_id" accept=".jpg,.jpeg,.png,.pdf" required>
+            </div>
+          </div>
+          <p class="text-muted small">Maximum file size: 5MB per file.</p>
+
+          <button type="submit" class="btn btn-gradient w-100 mt-3" id="submitBtn">
+            <i class="bi bi-send-check"></i> Submit Application
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

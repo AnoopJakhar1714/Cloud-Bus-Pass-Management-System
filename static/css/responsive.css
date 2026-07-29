@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Responsive breakpoints
+   ========================================================================== */
+
+@media (max-width: 991px) {
+  .hero-title {
+    font-size: 2.1rem;
+  }
+  .hero {
+    padding: 60px 0 30px;
+    text-align: center;
+  }
+  .navbar-nav {
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .bus-pass-body {
+    flex-direction: column;
+    text-align: center;
+  }
+  .status-tracker .step span {
+    display: none;
+  }
+  .stat-card h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .auth-card {
+    padding: 1.75rem !important;
+  }
+  .btn-gradient, .btn-outline-glass {
+    width: 100%;
+  }
+  .d-flex.gap-3.flex-wrap.mt-4 {
+    flex-direction: column;
+  }
+}

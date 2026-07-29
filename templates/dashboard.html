@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ app_name }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+
+<section class="container py-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+      <h3 class="mb-0">Hi, {{ current_user.name }} 👋</h3>
+      <p class="text-muted small mb-0">Here's an overview of your bus pass account.</p>
+    </div>
+    <a href="{{ url_for('apply_pass') }}" class="btn btn-gradient"><i class="bi bi-file-earmark-plus"></i> Apply for New Pass</a>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="glass-card stat-card p-4">
+        <i class="bi bi-card-checklist stat-icon"></i>
+        <h2>{{ applications|length }}</h2>
+        <p class="text-muted mb-0">Total Applications</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="glass-card stat-card p-4">
+        <i class="bi bi-patch-check-fill stat-icon text-success"></i>
+        <h2>{{ active_pass.pass_number if active_pass else '—' }}</h2>
+        <p class="text-muted mb-0">Active Pass Number</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="glass-card stat-card p-4">
+        <i class="bi bi-bell-fill stat-icon text-warning"></i>
+        <h2>{{ notifications|length }}</h2>
+        <p class="text-muted mb-0">Recent Notifications</p>
+      </div>
+    </div>
+  </div>
+
+  {% if active_pass %}
+  <div class="glass-card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h5 class="mb-1"><i class="bi bi-bus-front"></i> Active Bus Pass</h5>
+        <p class="mb-1">Pass No: <b>{{ active_pass.pass_number }}</b> &middot; Route: {{ active_pass.route }}</p>
+        <p class="text-muted small mb-0">Valid till {{ active_pass.expiry_date[:10] if active_pass.expiry_date else '' }}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('download_pass', pass_number=active_pass.pass_number) }}" class="btn btn-outline-glass"><i class="bi bi-download"></i> View / Download</a>
+        <a href="{{ url_for('renew_pass', pass_number=active_pass.pass_number) }}" class="btn btn-gradient"><i class="bi bi-arrow-repeat"></i> Renew</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="glass-card p-4">
+    <h5 class="mb-3"><i class="bi bi-clock-history"></i> My Applications</h5>
+    {% if applications %}
+    <div class="table-responsive">
+      <table class="table table-dark-glass align-middle">
+        <thead>
+          <tr>
+            <th>Applied On</th>
+            <th>Type</th>
+            <th>Route</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for app in applications %}
+          <tr>
+            <td>{{ app.created_at[:10] if app.created_at else '' }}</td>
+            <td class="text-capitalize">{{ app.application_type }}</td>
+            <td>{{ app.route }}</td>
+            <td>
+              {% if app.status == 'approved' %}
+                <span class="badge bg-success">Approved</span>
+              {% elif app.status == 'rejected' %}
+                <span class="badge bg-danger">Rejected</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% endif %}
+            </td>
+            <td><a href="{{ url_for('status', application_id=app.application_id) }}" class="btn btn-sm btn-outline-glass">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted text-center py-4 mb-0">You haven't applied for a bus pass yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Cloud Bus Pass Management System — Core Stylesheet
+   Modern glassmorphism design system
+   ========================================================================== */
+
+:root {
+  --bg-dark: #0b1120;
+  --bg-dark-2: #0f172a;
+  --primary: #2563eb;
+  --primary-2: #7c3aed;
+  --accent: #38bdf8;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at 20% 0%, #1e293b 0%, var(--bg-dark) 45%, #060a14 100%);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  text-decoration: none;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--accent), var(--primary-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Navbar ---------- */
+.glass-navbar {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: #fff !important;
+  font-size: 1.25rem;
+}
+
+.brand-icon {
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #fff !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn-gradient {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35);
+  color: #fff;
+}
+
+.btn-outline-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  font-weight: 500;
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  transition: all 0.15s ease;
+}
+
+.btn-outline-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* ---------- Glass Cards ---------- */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-main) !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 0.9rem !important;
+}
+
+.glass-input::placeholder {
+  color: #64748b;
+}
+
+.glass-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
+}
+
+.input-group-text {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+}
+
+.glass-alert {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  border-radius: 12px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 90px 0 50px;
+}
+
+.badge-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.hero-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-top: 1rem;
+}
+
+.hero-card {
+  padding: 50px 30px;
+}
+
+/* ---------- Section titles ---------- */
+.section-title {
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.section-heading {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 6px;
+}
+
+/* ---------- Feature cards ---------- */
+.feature-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.25);
+}
+
+.feature-icon {
+  font-size: 2.2rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.cta-card {
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+/* ---------- Auth pages ---------- */
+.auth-section {
+  padding: 70px 0;
+}
+
+.auth-card {
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.link-forgot {
+  color: var(--accent);
+}
+
+/* ---------- Tables ---------- */
+.table-dark-glass {
+  color: var(--text-main);
+  background: transparent;
+}
+
+.table-dark-glass th {
+  color: var(--text-muted);
+  font-weight: 600;
+  border-color: var(--glass-border);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.table-dark-glass td {
+  border-color: var(--glass-border);
+  vertical-align: middle;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: rgba(15, 23, 42, 0.7);
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-muted);
+}
+
+/* ---------- Loading Spinner ---------- */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 10, 20, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.spinner {
+  width: 54px;
+  height: 54px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Toasts ---------- */
+.toast-container-custom {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  z-index: 3000;
+}
+
+/* ---------- Bus Pass Card (download/verify) ---------- */
+.bus-pass-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.bus-pass-header {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.bus-pass-body {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.bus-pass-photo {
+  width: 100px;
+  height: 120px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.bus-pass-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bus-pass-details {
+  flex: 1;
+  min-width: 220px;
+}
+
+.bus-pass-details p {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.bus-pass-qr img {
+  width: 110px;
+  height: 110px;
+  background: #fff;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+/* ---------- Applicant photo (admin review) ---------- */
+.applicant-photo {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+}
+
+.applicant-photo-placeholder,
+.profile-avatar-placeholder {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--text-muted);
+}
+
+.profile-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+}
+
+.doc-link {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.doc-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* ---------- Status tracker ---------- */
+.status-tracker {
+  display: flex;
+  align-items: center;
+}
+
+.status-tracker .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  gap: 6px;
+  min-width: 80px;
+}
+
+.status-tracker .step i {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.status-tracker .step.active {
+  color: var(--accent);
+}
+
+.status-tracker .step.active i {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.status-tracker .step.rejected i {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.status-tracker .step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--glass-border);
+}
+
+.status-tracker .step-line.active {
+  background: var(--accent);
+}

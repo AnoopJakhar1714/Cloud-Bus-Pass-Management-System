@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}All Applications - {{ app_name }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+{% block content %}
+
+<section class="container py-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <h3 class="mb-0"><i class="bi bi-list-check"></i> Applications</h3>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-glass"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+  </div>
+
+  <div class="glass-card p-3 mb-4">
+    <form method="GET" action="{{ url_for('applications') }}" class="row g-2 align-items-center">
+      <div class="col-md-5">
+        <input type="text" name="q" value="{{ keyword }}" class="form-control glass-input" placeholder="Search by name, college, route or pass number...">
+      </div>
+      <div class="col-md-4">
+        <select name="status" class="form-select glass-input">
+          <option value="">All Statuses</option>
+          <option value="pending" {{ 'selected' if status_filter == 'pending' }}>Pending</option>
+          <option value="approved" {{ 'selected' if status_filter == 'approved' }}>Approved</option>
+          <option value="rejected" {{ 'selected' if status_filter == 'rejected' }}>Rejected</option>
+        </select>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-gradient flex-fill"><i class="bi bi-search"></i> Filter</button>
+        <a href="{{ url_for('applications') }}" class="btn btn-outline-glass">Reset</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="glass-card p-4">
+    {% if applications %}
+    <div class="table-responsive">
+      <table class="table table-dark-glass align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>College</th>
+            <th>Route</th>
+            <th>Type</th>
+            <th>Applied On</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for app in applications %}
+          <tr>
+            <td>{{ app.full_name }}</td>
+            <td>{{ app.college }}</td>
+            <td>{{ app.route }}</td>
+            <td class="text-capitalize">{{ app.application_type }}</td>
+            <td>{{ app.created_at[:10] if app.created_at else '' }}</td>
+            <td>
+              {% if app.status == 'approved' %}<span class="badge bg-success">Approved</span>
+              {% elif app.status == 'rejected' %}<span class="badge bg-danger">Rejected</span>
+              {% else %}<span class="badge bg-warning text-dark">Pending</span>{% endif %}
+            </td>
+            <td class="d-flex gap-2">
+              <a href="{{ url_for('approve', application_id=app.application_id) }}" class="btn btn-sm btn-outline-glass">Review</a>
+              <form method="POST" action="{{ url_for('delete_application', application_id=app.application_id) }}"
+                    onsubmit="return confirm('Delete this application permanently?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted text-center py-4 mb-0">No applications match your filters.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

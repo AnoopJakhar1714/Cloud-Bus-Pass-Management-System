@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Dashboard-specific styles (user dashboard, apply, status, profile)
+   ========================================================================== */
+
+.stat-card {
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.stat-card h2 {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* Form sections */
+#applyForm .section-heading {
+  margin-bottom: 14px;
+}
+
+/* Notifications list */
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
